@@ -1,0 +1,30 @@
+# === Backend (Java / Maven / Spring Boot) ===
+**/target/
+*.jar
+*.war
+*.class
+*.log
+.mvn/wrapper/maven-wrapper.jar
+
+# === Frontend (Node / React / Vite) ===
+**/node_modules/
+**/dist/
+**/dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# === Environment & Secrets (Cực kỳ quan trọng) ===
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+
+# === IDE & OS ===
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

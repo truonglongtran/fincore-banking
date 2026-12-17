@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  application:
+    name: fincore-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/fincore_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # Kiểm tra khớp 100% với 4 bảng đã tạo trong PostgreSQL, không tự ý xóa/sửa bảng
+    show-sql: true       # In câu lệnh SQL thực tế ra Terminal để dễ học và debug
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+jwt:
+  # Khóa bí mật chuẩn HMAC-SHA256 (tối thiểu 256-bit / 32 ký tự)
+  secret-key: "FinCoreBankingSuperSecretKeyForJwtAuthentication2026!"
+  access-token-expiration-ms: 900000      # 15 phút (15 * 60 * 1000)
+  refresh-token-expiration-ms: 604800000  # 7 ngày (7 * 24 * 60 * 60 * 1000)
